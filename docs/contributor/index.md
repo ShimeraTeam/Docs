@@ -10,4 +10,4 @@ decisions are made, and how the library works inside.
 - [**Architecture Diagram**](./architecture/architecture_diagram.md) - layers and classes of the library
 - [**Technical Brief**](./technical_brief.md) - technical choices of the project
 - [**Roadmap**](./roadmap.md) - planned features and milestones
-- [**Testing**](./testing/index.md) - testing strategy and guide
+- [**Testing Policy**](./testing_policy.md) - test levels, critical path, coverage targets and CI
