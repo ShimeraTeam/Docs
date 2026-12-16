@@ -94,7 +94,7 @@ const contributor: Group[] = [
       { icon: '🏛️', text: 'Architecture', link: 'architecture/technical_architecture' },
       { icon: '🗺️', text: { en: 'Architecture Diagram', fr: "Diagramme d'architecture" }, link: 'architecture/architecture_diagram' },
       { icon: '📏', text: { en: 'Code Standards', fr: 'Standards de code' }, link: 'code_standards' },
-      { icon: '🧪', text: { en: 'Testing Policy', fr: 'Politique de test' }, link: 'testing_guide' },
+      { icon: '🧪', text: { en: 'Testing Policy', fr: 'Politique de test' }, link: 'testing_policy' },
       { icon: '📄', text: { en: 'Technical Brief', fr: 'Brief Technique' }, link: 'technical_brief' },
       { icon: '🧭', text: 'Roadmap', link: 'roadmap' },
     ],
