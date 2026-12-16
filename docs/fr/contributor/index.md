@@ -11,4 +11,4 @@ interne.
 - [**Diagramme d'architecture**](./architecture/architecture_diagram.md) - couches et classes de la librairie
 - [**Brief Technique**](./technical_brief.md) - choix techniques du projet
 - [**Roadmap**](./roadmap.md) - fonctionnalités et étapes prévues
-- [**Tests**](./testing/index.md) - stratégie et guide de test
+- [**Politique de test**](./testing_policy.md) - niveaux de tests, chemin critique, objectifs de couverture et CI
