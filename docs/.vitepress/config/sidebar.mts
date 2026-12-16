@@ -64,6 +64,7 @@ const user: Group[] = [
           { icon: '🌗', text: 'Contrast', link: 'shaders/contrast' },
           { icon: '🌀', text: 'Distortion', link: 'shaders/distortion' },
           { icon: '🌫️', text: 'Gaussian Blur', link: 'shaders/gaussian_blur' },
+          { icon: '🔦', text: 'God Rays', link: 'shaders/god_rays' },
           { icon: '👾', text: 'Pixelisation', link: 'shaders/pixelisation' },
           { icon: '🌈', text: 'Saturation', link: 'shaders/saturation' },
           { icon: vignetteIcon, text: 'Vignette', link: 'shaders/vignette' },
@@ -89,20 +90,13 @@ const contributor: Group[] = [
     text: { en: 'Contributor', fr: 'Contributeur' },
     items: [
       { icon: '🌿', text: 'Git Workflow', link: 'git_workflow' },
+      { icon: '⚖️', text: { en: 'Decision Rules', fr: 'Règles de décision' }, link: 'decision_rules' },
       { icon: '🏛️', text: 'Architecture', link: 'architecture/technical_architecture' },
       { icon: '🗺️', text: { en: 'Architecture Diagram', fr: "Diagramme d'architecture" }, link: 'architecture/architecture_diagram' },
       { icon: '📏', text: { en: 'Code Standards', fr: 'Standards de code' }, link: 'code_standards' },
+      { icon: '🧪', text: { en: 'Testing Policy', fr: 'Politique de test' }, link: 'testing_policy' },
       { icon: '📄', text: { en: 'Technical Brief', fr: 'Brief Technique' }, link: 'technical_brief' },
       { icon: '🧭', text: 'Roadmap', link: 'roadmap' },
-    ],
-  },
-  {
-    icon: '🧪',
-    text: { en: 'Testing', fr: 'Tests' },
-    collapsible: true,
-    items: [
-      { icon: '📋', text: overview, link: 'testing/index' },
-      { icon: '📖', text: { en: 'Testing Guide', fr: 'Guide de test' }, link: 'testing/testing_guide' },
     ],
   },
 ]

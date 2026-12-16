@@ -42,14 +42,8 @@ Détail complet : [Documentation des performances](../user/performance/benchmark
 
 ## Roadmap
 
-**Juillet 2026** : actuellement, Shimera possède une couche d'abstraction distincte pour chaque backend (OpenGL, SFML, Raylib). L'équipe teste si celle-ci peut être remplacée par une architecture générique unique, valable pour n'importe quel backend. Le résultat détermine la direction prise par le projet pour la suite du cycle de développement :
+- **Décembre 2026 - Préparation de l'avenir du projet :** un backend de la librairie mis à jour (corrections de bugs, meilleures performances), tous les shaders réécrits en [Slang](https://shader-slang.org/), Atmospheric Scattering v2, Effet God-rays, et un projet réorganisé et consolidé (docs remaniées, tests unitaires solides, meilleure gestion interne).
+- **Janvier 2027 - Plus de shaders :** Water Material, Depth of Field, Motion Blur, Linear Fog, SSR (Screen Space Reflection), Base Material (une version simple du PBR, partie 1) et Reflective Material (comme le verre).
+- **Février 2027 et après - Fonctionnalités futures non planifiées :** support de l'API Metal, support de la librairie Bgfx, PBR Materials (la version avancée et finalisée du Base Material), d'autres effets (SSAO, Screen Shake, Auto Exposure, Cel shading, Dissolve...), un système de particules et un système d'éclairage.
 
-- **Plan A (si l'architecture générique fonctionne) :**
-  - Août : refactorisation de la librairie sur une branche dédiée autour de la nouvelle architecture générique.
-  - Septembre : intégration de [Slang](https://shader-slang.org/) dans le workflow et migration des shaders GLSL existants vers Slang.
-  - Octobre : focus sur les shaders et materials en world-space.
-  - Novembre - Février : consolidation de la librairie et élargissement du catalogue de shaders.
-- **Plan B (si ça ne fonctionne pas) :** maintien de l'architecture actuelle spécifique à chaque backend.
-  - Août : intégration de Slang dans le workflow et migration des shaders GLSL existants vers Slang.
-  - Septembre : implémentation des shaders world-space directement dans la librairie actuelle, si pas déjà fait.
-  - Octobre - Février : mêmes travaux de consolidation et d'élargissement du catalogue de shaders que pour le Plan A.
+Détail complet : [Roadmap](./roadmap.md)
