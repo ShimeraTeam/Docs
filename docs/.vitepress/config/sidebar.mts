@@ -64,6 +64,7 @@ const user: Group[] = [
           { icon: '🌗', text: 'Contrast', link: 'shaders/contrast' },
           { icon: '🌀', text: 'Distortion', link: 'shaders/distortion' },
           { icon: '🌫️', text: 'Gaussian Blur', link: 'shaders/gaussian_blur' },
+          { icon: '🔦', text: 'God Rays', link: 'shaders/god_rays' },
           { icon: '👾', text: 'Pixelisation', link: 'shaders/pixelisation' },
           { icon: '🌈', text: 'Saturation', link: 'shaders/saturation' },
           { icon: vignetteIcon, text: 'Vignette', link: 'shaders/vignette' },
