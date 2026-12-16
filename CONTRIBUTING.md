@@ -7,6 +7,10 @@ The general contribution rules (branch names, Conventional Commits, pull request
 format) are the same as for the library: see the
 [Shimera CONTRIBUTING.md](https://github.com/ShimeraTeam/Shimera/blob/main/CONTRIBUTING.md).
 
+Who approves a pull request, how a disagreement is settled and when the
+documentation is published are set in the
+[Decision Rules](https://shimerateam.github.io/Docs/contributor/decision_rules.html).
+
 ## Writing guidelines
 
 - Keep the English (`docs/`) and French (`docs/fr/`) pages in sync when a change
