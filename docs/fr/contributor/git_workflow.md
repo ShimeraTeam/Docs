@@ -9,10 +9,16 @@ Il combine la nomenclature des branches, les conventions de commit et la configu
 
 Nous utilisons une stratégie de branchement conventionnelle pour garder le dépôt propre et facile à naviguer.
 
-Utilisez l'un de ces préfixes :
+Chaque dépôt a deux branches permanentes :
 
-- `main/` : branche production stable
-- `dev/` : intégration et développement en cours
+- `dev` : intégration et développement en cours ; toutes les pull requests la
+  ciblent
+- `master` (librairie) ou `main` (documentation) : branche stable, modifiée
+  uniquement par les releases et les hotfixes (voir
+  [Règles de décision](./decision_rules.md))
+
+Nommez votre branche de travail avec l'un de ces préfixes :
+
 - `feat/` : nouvelle fonctionnalité ou amélioration
 - `fix/` : correction de bug
 - `hotfix/` : correction urgente de production
@@ -100,6 +106,7 @@ Référence : [pre-commit](https://pre-commit.com/)
 2. Implémentez votre changement.
 3. Exécutez les hooks et les tests localement.
 4. Écrivez des messages Conventional Commit clairs.
-5. Ouvrez votre pull request en ciblant la branche attendue.
+5. Ouvrez votre pull request en ciblant `dev` (une branche `hotfix/` cible la
+   branche stable).
 
 Garder ce workflow cohérent aide les révisions à avancer plus rapidement et garde l'historique du projet lisible.

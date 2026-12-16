@@ -9,10 +9,14 @@ It combines branch naming, commit conventions, and Git hooks setup in a single p
 
 We use a conventional branching strategy to keep the repository clean and easy to navigate.
 
-Use one of these prefixes:
+Each repository has two long-lived branches:
 
-- `main/`: stable production branch
-- `dev/`: integration and ongoing development
+- `dev`: integration and ongoing development; every pull request targets it
+- `master` (library) or `main` (documentation): stable branch, changed only by
+  releases and hotfixes (see [Decision Rules](./decision_rules.md))
+
+Name your work branch with one of these prefixes:
+
 - `feat/`: new feature or enhancement
 - `fix/`: bug fix
 - `hotfix/`: urgent production fix
@@ -100,6 +104,7 @@ Reference: [pre-commit](https://pre-commit.com/)
 2. Implement your change.
 3. Run hooks and tests locally.
 4. Write clear Conventional Commit messages.
-5. Open your pull request targeting the expected branch.
+5. Open your pull request targeting `dev` (a `hotfix/` branch targets the stable
+   branch).
 
 Keeping this workflow consistent helps reviews move faster and keeps project history readable.
