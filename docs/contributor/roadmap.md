@@ -7,6 +7,7 @@ The planned work on Shimera, in chronological order. Features under "Unplanned F
                 |    - Updated library backend (bug fixing, better performance...)
                 |    - All shaders rewritten in Slang
                 |    - Atmospheric Scattering v2
+                |    - God-rays Effect
                 |    - Project reorganization and consolidation (Docs revamped,
                 |      strong unit testing, better internal management...)
                 |

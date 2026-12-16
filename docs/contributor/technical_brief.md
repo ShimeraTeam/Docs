@@ -42,7 +42,7 @@ Full detail: [Performance documentation](../user/performance/benchmark.md)
 
 ## Roadmap
 
-- **December 2026 - Project's future preparation:** an updated library backend (bug fixing, better performance), all shaders rewritten in [Slang](https://shader-slang.org/), Atmospheric Scattering v2, and a reorganized, consolidated project (revamped docs, strong unit testing, better internal management).
+- **December 2026 - Project's future preparation:** an updated library backend (bug fixing, better performance), all shaders rewritten in [Slang](https://shader-slang.org/), Atmospheric Scattering v2, God-rays Effect, and a reorganized, consolidated project (revamped docs, strong unit testing, better internal management).
 - **January 2027 - More shaders:** Water Material, Depth of Field, Motion Blur, Linear Fog, SSR (Screen Space Reflection), Base Material (a simple version of PBR, part 1) and Reflective Material (like glass).
 - **February 2027 and later - Unplanned future features:** Metal API support, Bgfx library support, PBR Materials (the advanced, finished version of Base Material), more effects (SSAO, Screen Shake, Auto Exposure, Cel shading, Dissolve...), a particle system and a lighting system.
 

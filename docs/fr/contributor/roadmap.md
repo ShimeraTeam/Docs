@@ -8,6 +8,7 @@ Le travail prévu sur Shimera, par ordre chronologique. Les fonctionnalités sou
                 |      meilleures performances...)
                 |    - Tous les shaders réécrits en Slang
                 |    - Atmospheric Scattering v2
+                |    - Effet God-rays
                 |    - Réorganisation et consolidation du projet (Docs remaniées,
                 |      tests unitaires solides, meilleure gestion interne...)
                 |
