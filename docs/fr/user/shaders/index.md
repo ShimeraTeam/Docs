@@ -173,7 +173,7 @@ Voir [Comparaison avec le chaînage manuel](../effect_pipeline_builder.md#compar
 
 ## Effets disponibles
 
-Shimera fournit **11 effets** :
+Shimera fournit **12 effets** :
 
 ### Réglages de couleur
 - [**Brightness**](./brightness.md) - Éclaircir ou assombrir toute l'image
@@ -191,6 +191,7 @@ Shimera fournit **11 effets** :
 
 ### Effets 3D (depth buffer requis)
 - [**Atmospheric Scattering**](./atmospheric_scattering.md) - Ciel et atmosphère physiquement réalistes : planètes vues de l'espace, ou ciel au-dessus d'un monde plat
+- [**God Rays**](./god_rays.md) - Rayons de lumière volumétriques découpés par les ombres de la scène, à partir d'une shadow map que vous dessinez
 
 ::: info Effets renommés ou fusionnés
 Grayscale correspond maintenant à `Saturation` avec un facteur de `0.0`, HDR Bloom est devenu [Bloom](./bloom.md), et Colorshift est devenu [Color Tint](./color_tint.md).
@@ -205,7 +206,7 @@ Tous les effets en espace écran fonctionnent avec toutes les cibles hôtes :
 - ✅ **SDL3** (`SdlTarget`, avec le driver de renderer `"opengl"`)
 - ✅ **OpenGL** (`GlfwTarget` : GLFW, SDL en mode OpenGL, ou n'importe quel contexte OpenGL actif)
 
-[Atmospheric Scattering](./atmospheric_scattering.md) fait exception : il lit le depth buffer de la scène, que seuls `RaylibTarget` et `GlfwTarget` fournissent (créés avec `samplableDepth = true`).
+[Atmospheric Scattering](./atmospheric_scattering.md) et [God Rays](./god_rays.md) font exception : ils lisent le depth buffer de la scène, que seuls `RaylibTarget` et `GlfwTarget` fournissent (créés avec `samplableDepth = true`).
 
 ## Sources des shaders
 

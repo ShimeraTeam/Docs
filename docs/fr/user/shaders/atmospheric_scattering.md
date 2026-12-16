@@ -95,8 +95,6 @@ Trois points sont propres à cet effet :
 2. **La caméra est donnée à chaque frame** avec `withCamera()`. Avec raylib, `RaylibTarget::cameraFromRaylib()` lit les matrices exactes de raylib, et doit être appelé entre `BeginMode3D()` et `EndMode3D()`.
 3. **Dessinez votre planète au rayon donné** à `withPlanet()`, centrée là où vous l'avez indiqué.
 
-L'exemple `examples/raylib/` du dépôt est une version complète de ce programme, avec une caméra libre, des contrôles du soleil, et le mode ciel sur la touche `M`.
-
 ## Constructeur
 
 ```cpp

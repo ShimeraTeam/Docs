@@ -172,7 +172,7 @@ See [Comparison with Manual Chaining](../effect_pipeline_builder.md#comparison-w
 
 ## Available Effects
 
-Shimera provides **11 effects**:
+Shimera provides **12 effects**:
 
 ### Color Adjustments
 - [**Brightness**](./brightness.md) - Brighten or darken the entire image
@@ -190,6 +190,7 @@ Shimera provides **11 effects**:
 
 ### 3D Effects (Depth Buffer Required)
 - [**Atmospheric Scattering**](./atmospheric_scattering.md) - Physically based sky and atmosphere: planets seen from space, or a sky over a flat world
+- [**God Rays**](./god_rays.md) - Volumetric light shafts cut by the scene's shadows, from a shadow map you draw
 
 ::: info Renamed or merged effects
 Grayscale is now `Saturation` with a factor of `0.0`, HDR Bloom became [Bloom](./bloom.md), and Colorshift became [Color Tint](./color_tint.md).
@@ -204,7 +205,7 @@ Every screen-space effect works with every host target:
 - ✅ **SDL3** (`SdlTarget`, with the `"opengl"` renderer driver)
 - ✅ **OpenGL** (`GlfwTarget`: GLFW, SDL in OpenGL mode, or any current OpenGL context)
 
-[Atmospheric Scattering](./atmospheric_scattering.md) is the exception: it reads the scene's depth buffer, which only `RaylibTarget` and `GlfwTarget` provide (created with `samplableDepth = true`).
+[Atmospheric Scattering](./atmospheric_scattering.md) and [God Rays](./god_rays.md) are the exceptions: they read the scene's depth buffer, which only `RaylibTarget` and `GlfwTarget` provide (created with `samplableDepth = true`).
 
 ## Shader Sources
 

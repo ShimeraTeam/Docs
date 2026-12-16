@@ -95,8 +95,6 @@ Three things are specific to this effect:
 2. **The camera is given every frame** with `withCamera()`. With raylib, `RaylibTarget::cameraFromRaylib()` reads the exact matrices raylib uses, and must be called between `BeginMode3D()` and `EndMode3D()`.
 3. **Draw your planet at the radius you gave** to `withPlanet()`, centred where you said it is.
 
-The repository's `examples/raylib/` example is a complete version of this program, with a free camera, sun controls, and the sky mode on the `M` key.
-
 ## Constructor
 
 ```cpp
