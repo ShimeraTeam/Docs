@@ -90,6 +90,7 @@ const contributor: Group[] = [
     text: { en: 'Contributor', fr: 'Contributeur' },
     items: [
       { icon: '🌿', text: 'Git Workflow', link: 'git_workflow' },
+      { icon: '⚖️', text: { en: 'Decision Rules', fr: 'Règles de décision' }, link: 'decision_rules' },
       { icon: '🏛️', text: 'Architecture', link: 'architecture/technical_architecture' },
       { icon: '🗺️', text: { en: 'Architecture Diagram', fr: "Diagramme d'architecture" }, link: 'architecture/architecture_diagram' },
       { icon: '📏', text: { en: 'Code Standards', fr: 'Standards de code' }, link: 'code_standards' },
