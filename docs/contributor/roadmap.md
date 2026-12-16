@@ -1,46 +1,30 @@
 # Roadmap - Shimera
 
-## July 2026 - Decision point
-Right now, Shimera has a separate abstraction layer for each backend (OpenGL, SFML, Raylib). The team is testing whether this can be replaced with a single generic architecture that works across any backend. The result determines which path the project follows for the rest of this development cycle.
+The planned work on Shimera, in chronological order. Features under "Unplanned Future Features" have no date yet.
 
-- Generic architecture works out -> **Plan A**
-- Doesn't pan out -> **Plan B** (keep current backend-specific architecture)
-
-*Risk: the test drags on or gives ambiguous results -> decision date kept firm so the rest of the schedule isn't delayed.*
-
-## Plan A (generic architecture works out)
-
-| Period | Features |
-|---|---|
-| **August** | Refactor the library on a dedicated branch around the new generic architecture |
-| **September** | Integrate [Slang](https://shader-slang.org/) into the workflow and migrate existing GLSL shaders to it |
-| **October** | Focus on world-space shaders and materials |
-| **November – February** | Consolidate the library and expand the shader catalog |
-
-## Plan B (keep current backend-specific architecture)
-
-| Period | Features |
-|---|---|
-| **August** | Integrate Slang into the workflow and migrate existing GLSL shaders to it |
-| **September** | Implement world-space shaders directly in the current library, if not already done |
-| **October – February** | Same consolidation and shader-catalog work as Plan A |
-
-## October - World-space shaders & materials (both plans)
-- Fog (linear/exponential/volumetric)
-- Water Effect
-- PBR
-- Refraction / Glass
-
-*Technical challenge: these shaders need more GPU resources and a more mature multi-pass rendering architecture than the simple post-processing effects already in place.*
-
-## November - February - Consolidation & shader catalog (both plans)
-Remaining post-processing shaders to catch up on:
-- Depth of Field, Sobel Filter, Cel Shading, Motion Blur
-- SSAO / SSR (if time allows)
-- Face Culling / Frustum Culling
-
-### Prioritization if behind schedule
-1. Core library + shaders already in place (non-negotiable)
-2. World-space / material shaders (October)
-3. Advanced shaders (PBR, SSAO/SSR, volumetric fog)
-4. Metal / BGFX (first to be dropped if needed)
+```text
+ December 2026  *  Project's Future Preparation
+                |    - Updated library backend (bug fixing, better performance...)
+                |    - All shaders rewritten in Slang
+                |    - Atmospheric Scattering v2
+                |    - Project reorganization and consolidation (Docs revamped,
+                |      strong unit testing, better internal management...)
+                |
+  January 2027  *  More Shaders
+                |    - Water Material
+                |    - Depth of Field
+                |    - Motion Blur
+                |    - Linear Fog
+                |    - SSR (Screen Space Reflection)
+                |    - Base Material (simple version of PBR, Part 1)
+                |    - Reflective Material (like Glass)
+                |
+February 2027+  o  Unplanned Future Features
+                     - Metal API Support
+                     - SSAO, Screen Shake, Auto Exposure...
+                     - Bgfx Library Support
+                     - PBR Materials (advanced finished version of Base Material)
+                     - Cel shading, Dissolve effect...
+                     - Particle System
+                     - Lighting System
+```
