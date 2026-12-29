@@ -83,20 +83,19 @@ Pour distinguer clairement les membres de classe des variables locales et des pa
 ### Exemple
 
 ```cpp
-class SHIMERA_API Framebuffer
-{
+class SHIMERA_API Framebuffer {
     public:
-        Framebuffer(int w, int h);
+        Framebuffer(int width, int height);
         ~Framebuffer();
         void bind() const;
         void unbind() const;
         unsigned int getTexture() const;
 
-    protected:
-
     private:
-        Unsigned int m_fbo, m_texture, m_rbo;
-        int m_width, m_height;
+        unsigned int m_fbo = 0;
+        unsigned int m_texture = 0;
+        int m_width = 0;
+        int m_height = 0;
 };
 ```
 
@@ -125,7 +124,7 @@ class SHIMERA_API Framebuffer
  * @param fragmentShader Path to fragment shader file
  * @return ID of the created shader program
  */
-unsigned int Shader::CreateShader(const std::string& vertexShader, const std::string& fragmentShader);
+unsigned int Shader::createShader(const std::string& vertexShader, const std::string& fragmentShader);
 ```
 
 ## 6. Bonnes Pratiques Générales
@@ -136,15 +135,100 @@ unsigned int Shader::CreateShader(const std::string& vertexShader, const std::st
 
 Les conventions de code existent pour soutenir la clarté et la scalabilité.
 
-## 7. Vérifications Automatiques avec clang-tidy
+## 7. Formatage avec clang-format
 
-- Shimera utilise `clang-tidy` pour l'analyse statique et pour faire respecter les conventions de codage.
-- Les vérifications sont configurées dans le fichier `.clang-tidy` à la racine du projet
+La mise en forme du code est fixée par le fichier `.clang-format` à la racine du projet, personne ne formate à la main. Les règles principales :
 
-`clang-tidy` s'exécute automatiquement via des hooks git, voir [Git Workflow](git_workflow.md) pour plus de détails.
+- 4 espaces, pas de tabulation, 100 caractères par ligne au maximum
+- Accolade ouvrante sur la même ligne (`class Framebuffer {`)
+- `public:`, `protected:` et `private:` indentés dans la classe
+- `*` et `&` collés au type : `int* value`, `const Color& color`
+- Les includes ne sont pas triés automatiquement : gardez-les groupés comme ils sont
+
+Le hook pre-commit formate les fichiers que vous commitez (voir [Git Workflow](git_workflow.md)). Pour formater un fichier à la main :
+
+```bash
+clang-format -i --style=file src/EffectPipeline.cpp
+```
+
+Un commit qui ne change que le formatage utilise le type `style` et ne contient rien d'autre.
+
+## 8. Analyse statique avec clang-tidy
+
+`clang-tidy` trouve des bugs et du code qui ne respecte pas ces conventions. Ses règles sont fixées dans le fichier `.clang-tidy` à la racine du projet.
+
+### Version
+
+Utilisez **clang-tidy 23**, la version de la CI. Chaque version ajoute des règles, donc une autre version donne des avertissements différents sur le même code.
+
+```bash
+pip install clang-tidy==23.1.8
+clang-tidy --version
+```
+
+### Le lancer
+
+```bash
+xmake project -k compile_commands --outputdir=build   # liste comment chaque fichier est compilé
+clang-tidy -p=build src/EffectPipeline.cpp
+```
+
+Le hook pre-commit le lance sur les `.cpp` que vous commitez, et la CI sur les fichiers modifiés par une pull request.
+
+### Règles
+
+Ces groupes de règles sont activés :
+
+| Groupe | Ce qu'il cherche |
+|---|---|
+| `bugprone` | Du code qui compile mais qui est sans doute un bug, comme une valeur lue dans un `std::optional` vide |
+| `cert` | Les règles du standard de code sécurisé CERT, comme une exception levée avant `main()` |
+| `clang-analyzer` | Des bugs trouvés en suivant les chemins du programme, comme un pointeur nul utilisé ou une fuite mémoire |
+| `misc` | Des erreurs diverses, comme des paramètres inutilisés |
+| `modernize` | Du vieux C++ qui a une forme moderne, comme `NULL` au lieu de `nullptr` |
+| `performance` | Des copies inutiles et du code lent, comme un `std::move` qui ne sert à rien |
+| `readability` | Du code plus difficile à lire que nécessaire, comme une fonction trop complexe |
+
+Ces règles sont désactivées volontairement :
+
+| Règle | Pourquoi elle est désactivée |
+|---|---|
+| `modernize-use-trailing-return-type` | Demande `auto f() -> int` partout, du style seulement |
+| `modernize-use-designated-initializers` | Demande `{.x = 1}`, du style seulement |
+| `readability-braces-around-statements` | Demande des accolades autour d'une seule instruction, ce que l'équipe a choisi de ne pas imposer |
+| `readability-identifier-length` | Refuse les noms courts comme `x`, `fx` ou `id`, habituels dans le code graphique |
+| `readability-magic-numbers` | Refuse tout nombre écrit en dur, fréquent dans les formules et les shaders |
+| `readability-uppercase-literal-suffix` | Demande `1.0F` au lieu de `1.0f` |
+| `readability-implicit-bool-conversion` | Refuse `if (pointeur)`, courant en C++ |
+| `readability-isolate-declaration` | Refuse `float a, b;` |
+| `bugprone-easily-swappable-parameters` | Signale chaque `(int width, int height)`, dont cette API a besoin |
+| `misc-include-cleaner` | Demande d'inclure directement chaque header d'où vient un nom, des centaines d'avertissements sans aucun bug |
+| `misc-non-private-member-variables-in-classes` | Refuse les membres `protected`, qu'utilisent les classes de base |
+
+### Ignorer un avertissement
+
+Quand un avertissement est faux pour une ligne, ignorez cette règle sur cette ligne seulement, et dites pourquoi :
+
+```cpp
+// OpenGL takes the offset in the buffer as a pointer.
+reinterpret_cast<void*>(2 * sizeof(float)); // NOLINT(performance-no-int-to-ptr)
+```
+
+Ne désactivez pas une règle dans `.clang-tidy` sans l'ajouter au tableau ci-dessus.
+
+## 9. Tests
+
+L'emplacement des tests, leur nommage et les cas où une modification en demande un sont décrits dans la [Politique de test](testing_policy.md). En résumé :
+
+- Un fichier de test par classe testée, en suivant l'arborescence de `src/` : `tests/unit/scene/CameraTest.cpp` pour `src/scene/Camera.cpp`
+- Nom des tests au format `TEST(Classe, Comportement_Condition)`, par exemple `TEST(GLFramebuffer, Throws_WhenSizeIsZero)`
+- Une correction de bug vient avec un test qui échoue sans la correction
+
+Les fichiers de test suivent les mêmes conventions que la bibliothèque, et clang-format les formate aussi.
 
 ## Références
 
 - [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html)
 - [Microsoft design guidelines](https://learn.microsoft.com/en-us/dotnet/standard/design-guidelines)
 - [Clang-Tidy Checks](https://clang.llvm.org/extra/clang-tidy/)
+- [Clang-Format Style Options](https://clang.llvm.org/docs/ClangFormatStyleOptions.html)
