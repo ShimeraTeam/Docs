@@ -245,6 +245,47 @@ Dans votre code, incluez `shimera.hpp` et l'en-tête de votre host target :
 Shimera ne fournit pas de fichiers CMake ou Meson, mais n'importe quel système de build fonctionne. Ajoutez `include/` au chemin d'inclusion et `lib/` au chemin des bibliothèques, définissez `SHIMERA_STATIC`, compilez en C++20, et liez `shimera-<host>` puis `shimera` (avec `-d` en debug), suivis de GLEW (statique) et d'OpenGL. Sous Windows, utilisez le runtime C dynamique : `/MD` en release, `/MDd` en debug. Pour la 0.6.x, compilez aussi le fichier `shimera_res.cpp` qu'écrit le `xmake.lua` ci-dessus, et liez avec `/INCREMENTAL:NO` sous MSVC.
 :::
 
+## Lancer les tests de la bibliothèque (facultatif)
+
+Vous n'avez pas besoin des tests pour utiliser Shimera. Lancez-les pour vérifier que la bibliothèque fonctionne sur votre machine, ou avant de modifier son code. Les archives de release ne les contiennent pas : il vous faut donc le code source.
+
+En plus des [prérequis](#prerequis) ci-dessus, installez :
+
+- [Git](https://git-scm.com/).
+- `slangc`, le compilateur de [Slang](https://github.com/shader-slang/slang/releases), qui compile les shaders. La CI utilise la version 2026.21. Ajoutez-le à votre `PATH`, ou lancez `xmake f --slangc=<chemin vers slangc>` une fois dans le dossier cloné.
+- Sous Linux, les paquets système listés dans le [workflow de la CI](https://github.com/ShimeraTeam/Shimera/blob/master/.github/workflows/ci-tests.yml).
+
+Clonez le dépôt :
+
+```bash
+git clone https://github.com/ShimeraTeam/Shimera.git
+cd Shimera
+```
+
+Lancez ensuite tous les tests. Le script télécharge les packages, compile la bibliothèque et démarre les tests :
+
+::: code-group
+
+```powershell [Windows]
+.\run-tests.bat
+```
+
+```bash [Linux]
+bash run-tests.sh
+```
+
+:::
+
+Pour lancer un seul niveau, ajoutez son nom : `unit`, `integration` ou `functional`. Par exemple, `bash run-tests.sh unit` lance seulement les tests unitaires.
+
+Les tests d'intégration et fonctionnels ouvrent des fenêtres cachées : ils ont donc besoin d'OpenGL et d'un écran.
+
+::: warning Shaders manquants
+Sans `slangc`, le build affiche seulement un avertissement et saute les shaders. Les tests fonctionnels échouent alors avec `cannot read vertex shader`. Les tests unitaires n'en ont pas besoin.
+:::
+
+Consultez la [Politique de test](../contributor/testing_policy.md) pour savoir ce que vérifie chaque niveau.
+
 ## Étapes suivantes
 
 Lisez le [Guide Utilisateur](./index.md) pour créer un contexte, un host target et votre premier pipeline d'effets.

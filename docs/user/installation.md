@@ -245,6 +245,47 @@ In your code, include `shimera.hpp` and the header of your host target:
 Shimera does not provide CMake or Meson files, but any build system works. Add `include/` to the include path and `lib/` to the library path, define `SHIMERA_STATIC`, compile in C++20, and link `shimera-<host>` then `shimera` (with `-d` in debug), followed by GLEW (static) and OpenGL. On Windows, use the dynamic C runtime: `/MD` in release, `/MDd` in debug. For 0.6.x, also compile the `shimera_res.cpp` file that the `xmake.lua` above writes, and link with `/INCREMENTAL:NO` on MSVC.
 :::
 
+## Run the library tests (optional)
+
+You don't need the tests to use Shimera. Run them to check that the library works on your machine, or before you change its code. The release archives don't contain them, so you need the source code.
+
+On top of the [requirements](#requirements) above, install:
+
+- [Git](https://git-scm.com/).
+- `slangc`, the [Slang](https://github.com/shader-slang/slang/releases) compiler, which builds the shaders. The CI uses version 2026.21. Put it in your `PATH`, or run `xmake f --slangc=<path to slangc>` once in the cloned folder.
+- On Linux, the system packages listed in the [CI workflow](https://github.com/ShimeraTeam/Shimera/blob/master/.github/workflows/ci-tests.yml).
+
+Clone the repository:
+
+```bash
+git clone https://github.com/ShimeraTeam/Shimera.git
+cd Shimera
+```
+
+Then run every test. The script downloads the packages, builds the library and starts the tests:
+
+::: code-group
+
+```powershell [Windows]
+.\run-tests.bat
+```
+
+```bash [Linux]
+bash run-tests.sh
+```
+
+:::
+
+To run a single level, add its name: `unit`, `integration` or `functional`. For example, `bash run-tests.sh unit` runs only the unit tests.
+
+The integration and functional tests open hidden windows, so they need OpenGL and a display.
+
+::: warning Missing shaders
+Without `slangc`, the build only prints a warning and skips the shaders. The functional tests then fail with `cannot read vertex shader`. The unit tests don't need it.
+:::
+
+See the [Testing Policy](../contributor/testing_policy.md) for what each level checks.
+
 ## Next steps
 
 Read the [User Guide](./index.md) to create a context, a host target and your first effect pipeline.
