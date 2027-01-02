@@ -57,6 +57,7 @@ Chaque cas ci-dessous lève une exception, sauf si le tableau dit le contraire.
 | Fichier de shader | Le fichier est absent ou illisible | `cannot read vertex shader '<path>'` | `GLShaderTest` |
 | Source de shader | Elle ne compile pas ou ne se linke pas | Le nom du shader et le log du driver | `GLShaderTest` |
 | Taille | La largeur ou la hauteur est nulle ou négative | `framebuffer size must be positive, got 0x64` | `GLFramebufferTest` |
+| Taille | La largeur ou la hauteur dépasse `GL_MAX_TEXTURE_SIZE`, la limite du GPU | `framebuffer size exceeds GPU limit of <limit>x<limit>, got <width>x<height>`, ou `texture size exceeds ...` pour une texture | `GLFramebufferTest`, `GLTextureTest` |
 | Mesh | Aucun triangle, ou pas autant de normales que de positions | `GLMesh needs at least one triangle`, ou les deux nombres | `GLMeshTest` |
 | Profondeur de la scène | Un effet en a besoin et l'application ne l'a jamais donnée | Le nom de l'effet et l'appel à écrire | `AtmosphericScatteringFunctionalTest`, `GodRaysFunctionalTest` |
 | Shadow map | `GodRays` n'en a pas | L'appel à écrire | `GodRaysFunctionalTest` |
@@ -78,7 +79,6 @@ Quand une exception est levée pendant un rendu, `GLStateGuard` restaure quand m
 
 | Entrée | Risque | Que faire en attendant la correction |
 |---|---|---|
-| Une taille au-dessus de la limite du GPU | Le programme s'arrête | Comparez d'abord la taille à `GL_MAX_TEXTURE_SIZE` |
 | Le type d'une valeur donnée à `setUniform()` | Un `Mat4` envoyé à un `float` d'un bloc d'uniforms peut écrire en dehors du buffer | Utilisez les setters `with...()` des effets |
 | Les index d'un `GLMesh` | Le GPU lit en dehors des sommets | Gardez chaque index sous le nombre de sommets, et donnez des triangles complets |
 | La plupart des paramètres d'effet | `sigma = 0` divise par zéro dans le shader de `GaussianBlur` et de `Bloom`, et un `samples` très élevé peut figer le GPU | Restez dans les plages données sur la page de chaque effet |

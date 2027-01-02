@@ -57,6 +57,7 @@ Each case below throws, unless the table says otherwise.
 | Shader file | The file is missing or cannot be read | `cannot read vertex shader '<path>'` | `GLShaderTest` |
 | Shader source | It does not compile or does not link | The name of the shader and the log of the driver | `GLShaderTest` |
 | Size | Width or height is zero or negative | `framebuffer size must be positive, got 0x64` | `GLFramebufferTest` |
+| Size | Width or height is above `GL_MAX_TEXTURE_SIZE`, the limit of the GPU | `framebuffer size exceeds GPU limit of <limit>x<limit>, got <width>x<height>`, or `texture size exceeds ...` for a texture | `GLFramebufferTest`, `GLTextureTest` |
 | Mesh | No triangle, or not as many normals as positions | `GLMesh needs at least one triangle`, or both counts | `GLMeshTest` |
 | Scene depth | An effect needs it and the application never gave it | The name of the effect and the call to write | `AtmosphericScatteringFunctionalTest`, `GodRaysFunctionalTest` |
 | Shadow map | `GodRays` has none | The call to write | `GodRaysFunctionalTest` |
@@ -78,7 +79,6 @@ When an exception is thrown during a render, `GLStateGuard` still restores the O
 
 | Input | Risk | What to do until it is fixed |
 |---|---|---|
-| A size above the limit of the GPU | The program stops | Compare the size with `GL_MAX_TEXTURE_SIZE` first |
 | The type of a value given to `setUniform()` | A `Mat4` sent to a `float` of a uniform block can write outside the buffer | Use the `with...()` setters of the effects |
 | The indices of a `GLMesh` | The GPU reads outside the vertices | Keep every index below the number of vertices, and give whole triangles |
 | Most effect parameters | `sigma = 0` divides by zero in the shader of `GaussianBlur` and `Bloom`, and a very high `samples` can freeze the GPU | Stay in the ranges given on the page of each effect |
