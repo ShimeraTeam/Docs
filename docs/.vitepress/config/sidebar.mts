@@ -40,6 +40,7 @@ const user: Group[] = [
       { icon: '💡', text: { en: 'Why Shimera', fr: 'Pourquoi Shimera' }, link: 'why_shimera' },
       { icon: '⚡', text: { en: 'Performance', fr: 'Performances' }, link: 'performance/benchmark' },
       { icon: '🧩', text: 'Effect Pipeline Builder', link: 'effect_pipeline_builder' },
+      { icon: '🛡️', text: { en: 'Error Handling', fr: 'Gestion des erreurs' }, link: 'error_handling' },
     ],
   },
   {
